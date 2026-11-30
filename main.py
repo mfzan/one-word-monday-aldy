@@ -69,7 +69,12 @@ FORBIDDEN = {"Dreadline"}  # already used in our other one-word entry today.
 
 
 def pick_winner(candidates):
-    """Return (word, total) of the highest-scoring candidate; earliest wins ties."""
+    """Return (word, total) of the highest-scoring candidate.
+
+    Ties go to the earliest candidate in the list, so the order of
+    CANDIDATES is itself a judgement: Reentry is listed first because it
+    is the lead candidate, and it wins outright on points anyway.
+    """
     best_word, best_total = None, -1
     for word, scores, _why in candidates:
         assert len(scores) == len(CRITERIA)
